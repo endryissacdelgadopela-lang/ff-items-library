@@ -1,0 +1,76 @@
+<div class="filters">
+    <button onclick="filterCategory('all')">📦 ALL</button>
+    <button onclick="filterCategory('top')">👕 TOP</button>
+    <button onclick="filterCategory('bottom')">👖 BOTTOM</button>
+    <button onclick="filterCategory('head')">💇 HEAD</button>
+    <button onclick="filterCategory('mask')">🎭 MASK</button>
+    <button onclick="filterCategory('face')">😎 FACE</button>
+    <button onclick="filterCategory('skin')">🧍 SKIN</button>
+    <button onclick="filterCategory('weapon')">🔫 WEAPON SKIN</button>
+    <button onclick="filterCategory('gloo')">🛡️ GLOO SKIN</button>
+    <button onclick="filterCategory('criminal')">🦹 CRIMINAL</button>
+</div>
+
+<style>
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+    padding:15px;
+}
+
+.filters button{
+    background:#00ffff;
+    color:#000;
+    border:none;
+    border-radius:10px;
+    padding:10px 15px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.filters button:hover{
+    transform:scale(1.05);
+}
+</style>
+
+<script>
+function filterCategory(category){
+    console.log("Categoría seleccionada:", category);
+
+    if(category === "all"){
+        render(items);
+        return;
+    }
+
+    const filtered = items.filter(
+        item => item.category === category
+    );
+
+    render(filtered);
+}
+</script>
+
+
+
+const items = [
+{
+    name:"Green Criminal",
+    id:"CR001",
+    category:"criminal",
+    image:"img/criminal.png"
+},
+{
+    name:"AK47 Dragon",
+    id:"WP001",
+    category:"weapon",
+    image:"img/ak47.png"
+},
+{
+    name:"Gloo Wall Sakura",
+    id:"GL001",
+    category:"gloo",
+    image:"img/gloo.png"
+}
+];
